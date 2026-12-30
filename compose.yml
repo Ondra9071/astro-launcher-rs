@@ -1,0 +1,38 @@
+name: astro-launcher-rs
+
+services:
+  astroneer:
+    build: .
+    image: astro-launcher-rs
+    container_name: astro-launcher-rs
+    restart: unless-stopped
+    # Saving and shutting down takes a while; the default 10s would lose progress.
+    stop_grace_period: 3m
+    environment:
+      TZ: Europe/Prague
+      PUID: 1000
+      PGID: 1000
+      # auto = detect on every start, ini = use PublicIP from the ini, or an address
+      PUBLIC_IP: auto
+      # Web panel, off while WEB_URL is empty. Both are set in .env
+      WEB_URL: ${WEB_URL:-}
+      WEB_ADMINS: ${WEB_ADMINS:-}
+    ports:
+      # Both numbers must equal Port in data/config/Engine.ini.
+      - "8777:8777/udp"
+      # Web panel, reachable from this computer only.
+      - "127.0.0.1:8080:8080"
+    volumes:
+      # :Z is for SELinux (Fedora) and does nothing elsewhere.
+      - ./data:/data:Z
+    devices:
+      # Faster Wine locking. Remove if the host has no /dev/ntsync.
+      - /dev/ntsync
+    cap_drop: [ALL]
+    # The first five are for taking ownership of ./data and then giving up root,
+    # the last two are for the memory saver (Docker blocks the system call it needs
+    # without SYS_PTRACE). The game gets none of them.
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID, SYS_NICE, SYS_PTRACE]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      options: { max-size: 10m, max-file: "3" }

@@ -1,0 +1,22 @@
+# Build output
+/target/
+
+# Game, worlds, backups and settings with passwords
+/data/
+*.savegame
+AstroServerSettings.ini
+Engine.ini
+
+# Local overrides and secrets
+.env
+.env.*
+!.env.example
+compose.override.yml
+
+# Editors and systems
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+.claude/settings.local.json

@@ -1,0 +1,24 @@
+[package]
+name = "astro-launcher-rs"
+version = "0.4.0"
+edition = "2024"
+description = "Launcher, supervisor and web panel for the Astroneer dedicated server"
+license = "MIT"
+publish = false
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio"] }
+libc = "0.2"
+serde_json = "1"
+tokio = { version = "1", default-features = false, features = ["net", "rt", "time"] }
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+
+[dev-dependencies]
+tower = { version = "0.5", default-features = false, features = ["util"] }
+
+# No panic = "abort": a bug in the web panel must not take the game down.
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

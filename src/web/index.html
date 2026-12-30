@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astroneer server</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main id="login" hidden>
+  <h1>Astroneer server</h1>
+  <p id="login-message">Only the server's admins can sign in.</p>
+  <a class="button primary" href="/login">Sign in with Steam</a>
+</main>
+
+<main id="panel" hidden>
+  <header>
+    <div>
+      <h1 id="name">Astroneer server</h1>
+      <p id="summary"><span id="state"></span><span id="address"></span></p>
+    </div>
+    <div class="buttons">
+      <button data-action="start" class="primary" hidden>Start</button>
+      <button data-action="restart" hidden>Restart</button>
+      <button data-action="stop" hidden>Stop</button>
+    </div>
+  </header>
+
+  <dl>
+    <div><dt>Players</dt><dd id="s-players">–</dd></div>
+    <div><dt>Memory</dt><dd id="s-ram">–</dd></div>
+    <div><dt>Swapped out</dt><dd id="s-swap">–</dd></div>
+    <div><dt>CPU, one core</dt><dd id="s-cpu">–</dd></div>
+  </dl>
+
+  <nav>
+    <button data-tab="log" aria-current="page">Log</button>
+    <button data-tab="players">Players</button>
+    <button data-tab="settings">Settings</button>
+    <button data-tab="files">Backups</button>
+  </nav>
+
+  <section id="tab-log">
+    <pre id="log" tabindex="0" aria-label="Launcher log"></pre>
+    <form id="command" class="line">
+      <input name="command" aria-label="Game command" placeholder="Game command, such as DSServerStatistics" autocomplete="off" spellcheck="false">
+      <button>Send</button>
+    </form>
+    <pre id="reply" hidden></pre>
+  </section>
+
+  <section id="tab-players" hidden>
+    <ul id="players"></ul>
+    <form id="add-player" class="line">
+      <input name="player" aria-label="Player name" placeholder="Steam name" autocomplete="off">
+      <select name="category" aria-label="Role"></select>
+      <button>Set role</button>
+    </form>
+  </section>
+
+  <section id="tab-settings" hidden>
+    <form id="settings">
+      <div id="fields"></div>
+      <div class="buttons">
+        <button class="primary">Save</button>
+        <button type="button" id="save-restart">Save and restart</button>
+        <button type="button" data-action="update">Update game</button>
+      </div>
+      <p class="hint">Backup and launcher settings apply at once, the others the next time the game starts.</p>
+    </form>
+  </section>
+
+  <section id="tab-files" hidden>
+    <div class="title"><h2>Backups</h2><button data-action="backup" class="primary">Back up now</button></div>
+    <p id="schedule" class="hint"></p>
+    <ul id="backups"></ul>
+    <div class="title"><h2>Live worlds</h2></div>
+    <ul id="saves"></ul>
+  </section>
+
+  <footer><button id="logout">Sign out</button></footer>
+</main>
+
+<p id="toast" role="status" hidden></p>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title"></h2>
+  <p id="dialog-text"></p>
+  <input id="dialog-input" aria-labelledby="dialog-title" maxlength="60" autocomplete="off">
+  <div class="buttons"><button id="dialog-yes" class="primary"></button><button id="dialog-no">Cancel</button></div>
+</dialog>
+</body>
+</html>
