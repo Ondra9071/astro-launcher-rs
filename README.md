@@ -2,7 +2,7 @@
 
 # astro-launcher-rs
 
-**A small, self-hosted Astroneer server for Linux, with a web panel.**
+**A small self-hosted Astroneer server for Linux with a web panel.**
 
 [Getting started](#getting-started) · [Settings](#settings) · [Web panel](#web-panel) · [Development](#development)
 
@@ -38,6 +38,9 @@ unmodified and runs through GE-Proton. A launcher written in Rust takes care of 
 
 The first start downloads about 2.7 GB. The server is ready once the log says
 `the server is up`. Players join at `<public IP>:8777`.
+
+If Docker cannot find `/dev/ntsync`, remove the `devices` lines from `compose.yml`. It only
+makes the game a little faster and needs Linux 6.14 or newer.
 
 To join from the same network as the server, your router has to support NAT loopback
 (hairpin NAT).

@@ -39,7 +39,7 @@ pub struct WebConfig {
 impl WebConfig {
     pub fn from_env() -> Result<Option<Self>> {
         let var = |name| env::var(name).unwrap_or_default().trim().to_owned();
-        let base = var("WEB_URL").trim_end_matches('/').to_owned();
+        let base = as_origin(&var("WEB_URL"));
         if base.is_empty() {
             return Ok(None);
         }
@@ -56,6 +56,13 @@ impl WebConfig {
         }
         Ok(Some(Self { base, admins }))
     }
+}
+
+/// The address as browsers send it in Origin: lower case, no slash at the end, no default port.
+fn as_origin(url: &str) -> String {
+    let url = url.trim_end_matches('/').to_ascii_lowercase();
+    let port = if url.starts_with("https://") { ":443" } else { ":80" };
+    url.strip_suffix(port).unwrap_or(&url).to_owned()
 }
 
 type AskSteam = fn(&[(String, String)]) -> std::result::Result<String, String>;

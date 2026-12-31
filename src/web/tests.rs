@@ -40,6 +40,22 @@ fn run(test: impl Future<Output = ()>) {
 }
 
 #[test]
+fn web_url_matches_what_browsers_send() {
+    for (url, origin) in [
+        ("http://192.0.2.1:80/", "http://192.0.2.1"),
+        ("https://Panel.example:443", "https://panel.example"),
+        ("https://panel.example/", "https://panel.example"),
+        ("http://localhost:8080", "http://localhost:8080"),
+        ("http://192.0.2.1:443", "http://192.0.2.1:443"),
+        ("https://panel.example:80", "https://panel.example:80"),
+        ("http://[2001:db8::80]", "http://[2001:db8::80]"),
+        ("", ""),
+    ] {
+        assert_eq!(as_origin(url), origin);
+    }
+}
+
+#[test]
 fn everything_private_needs_a_session() {
     run(async {
         let app = test_app("anon");
